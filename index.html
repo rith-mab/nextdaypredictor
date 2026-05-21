@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Day Predictor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="lang-en">
+
+    <!-- Antigravity Particles Animation Canvas -->
+    <canvas id="particles-bg"></canvas>
+    
+    <!-- Theme and Language Switch Dropdown -->
+    <div class="top-controls">
+        <!-- Theme Dropdown -->
+        <div class="lang-dropdown-wrapper" id="theme-dropdown">
+            <div class="lang-dropdown-trigger" id="theme-trigger">
+                <span id="current-theme-icon">🌙</span>
+            </div>
+            <div class="lang-dropdown-menu">
+                <div class="lang-option theme-option" data-theme="dark">
+                    <span>🌙 Dark</span>
+                </div>
+                <div class="lang-option theme-option" data-theme="light">
+                    <span>☀️ Light</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Language Dropdown -->
+        <div class="lang-dropdown-wrapper" id="lang-dropdown">
+            <div class="lang-dropdown-trigger" id="lang-trigger">
+                <img src="https://flagcdn.com/w40/us.png" alt="English" class="flag-icon" id="current-lang-flag">
+            </div>
+            <div class="lang-dropdown-menu">
+                <div class="lang-option" data-lang="km">
+                    <img src="https://flagcdn.com/w40/kh.png" alt="Khmer" class="flag-icon">
+                    <span>ខ្មែរ</span>
+                </div>
+                <div class="lang-option" data-lang="en">
+                    <img src="https://flagcdn.com/w40/us.png" alt="English" class="flag-icon">
+                    <span>English</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1 class="title" id="app-title">Next Day Predictor</h1>
+        
+        <!-- Selection View -->
+        <div id="input-section" class="section active">
+            <div class="custom-select-wrapper">
+                <div class="custom-select">
+                    <div class="select-trigger">
+                        <span id="trigger-text">Select a day...</span>
+                        <div class="arrow"></div>
+                    </div>
+                    <div class="select-options">
+                        <span class="custom-option title-option" data-value="default">Select a day...</span>
+                        <span class="custom-option" data-value="Monday">Monday</span>
+                        <span class="custom-option" data-value="Tuesday">Tuesday</span>
+                        <span class="custom-option" data-value="Wednesday">Wednesday</span>
+                        <span class="custom-option" data-value="Thursday">Thursday</span>
+                        <span class="custom-option" data-value="Friday">Friday</span>
+                        <span class="custom-option" data-value="Saturday">Saturday</span>
+                        <span class="custom-option" data-value="Sunday">Sunday</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="start-btn" id="start-btn">Start Prediction</button>
+        </div>
+
+        <!-- Loading View -->
+        <div id="loading-section" class="section hidden">
+            <h2 class="subtitle"><span id="lbl-loading-day">Day selected:</span> <span id="loading-day"></span></h2>
+            <div class="spinner-container">
+                <div class="spinner"></div>
+            </div>
+            <p id="loading-text" class="status-text">Analyzing calendars...</p>
+        </div>
+
+        <!-- Result View -->
+        <div id="result-section" class="section hidden">
+            <h2 class="subtitle"><span id="lbl-result-day">Selected day:</span> <span id="result-day"></span></h2>
+            <h1 class="result-text"><span id="lbl-next-day">The next day is</span> <span id="next-day"></span></h1>
+            <button class="start-btn reset-btn" id="reset-btn" style="margin-top: 40px;">Predict Again</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-text">@beksloypredictor All Rights Reserved</div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
